@@ -1,0 +1,80 @@
+[
+  {
+    "id": "a1b2c3d4-5678-90ef-ghij-klmnopqrstuv",
+    "name": "Declare External Dependencies",
+    "description": "Explicitly list and import reusable modules, libraries, or components that provide functionality required for the current workflow, establishing clear boundaries and reuse contracts without embedding implementation details.",
+    "category": "Init",
+    "purpose": "Ensures all subsequent steps can assume the availability of declared capabilities and promotes modularity across projects.",
+    "keywords": ["import", "dependency", "module", "reuse"],
+    "applicability_notes": "Appears at the beginning of any modular system: codebases, workflow engines, prompt chains, hardware designs.",
+    "examples_of_usage": ["Software project importing libraries", "Data pipeline declaring connectors", "Prompt template including tool definitions"],
+    "typical_inputs": ["High-level requirements", "Inventory of available components"],
+    "typical_outputs": ["List of declared dependencies", "Accessible namespace of external capabilities"]
+  },
+  {
+    "id": "b2c3d4e5-6789-01fg-hijk-lmnopqrstuvw",
+    "name": "Define Reusable Transformation Unit",
+    "description": "Create a self-contained, named processing block that accepts typed inputs, applies a sequence of operations, and produces typed outputs, designed for repeated invocation with different data.",
+    "category": "Planning",
+    "purpose": "Encapsulates a repeatable piece of logic so complex workflows can be built by combining well-defined units instead of monolithic procedures.",
+    "keywords": ["transform", "function", "pipeline stage", "processor"],
+    "examples_of_usage": ["ETL transform step", "Compiler pass", "Prompt chain module", "Data cleaning function"],
+    "typical_inputs": ["Input schema", "Desired output schema", "Processing intent"],
+    "typical_outputs": ["Named transformation unit with explicit contract"]
+  },
+  {
+    "id": "c3d4e5f6-7890-12gh-ijkl-mnopqrstuvwx",
+    "name": "Specify Input-Output Contract",
+    "description": "Formally declare the expected type, shape, and semantics of data entering and leaving a processing unit, creating an enforceable interface independent of internal implementation.",
+    "category": "Planning",
+    "purpose": "Decouples internal logic from external usage, enabling safe composition and substitution of implementations.",
+    "keywords": ["contract", "interface", "schema", "typing"],
+    "examples_of_usage": ["Function signature", "API endpoint spec", "Data pipeline port definition"],
+    "typical_inputs": ["Processing intent", "Domain constraints"],
+    "typical_outputs": ["Explicit input and output specifications"]
+  },
+  {
+    "id": "d4e5f6g7-8901-23hi-jklm-nopqrstuvwxy",
+    "name": "Compose Multiple Transformations",
+    "description": "Orchestrate two or more existing transformation units into a higher-order pipeline or composite unit, defining data flow and execution order between them.",
+    "category": "Execution",
+    "purpose": "Builds complex workflows from verified smaller pieces without rewriting logic, achieving emergence through composition.",
+    "keywords": ["compose", "pipeline", "orchestrate", "chain"],
+    "examples_of_usage": ["Unix pipe", "Airflow DAG", "LangChain pipeline", "Functional composition"],
+    "typical_inputs": ["Set of existing transformation units", "Desired end-to-end behavior"],
+    "typical_outputs": ["New composite transformation with unified contract"]
+  },
+  {
+    "id": "e5f6g7h8-9012-34ij-klmn-opqrstuvwxyz",
+    "name": "Apply Transformation to Data Source",
+    "description": "Invoke a defined transformation (atomic or composite) on a concrete data artifact or stream, producing transformed output according to the declared contract.",
+    "category": "Execution",
+    "purpose": "Transitions from declarative design to concrete value-producing execution.",
+    "keywords": ["apply", "execute", "run", "invoke"],
+    "examples_of_usage": ["Running a data pipeline job", "Calling a function", "Processing a prompt chain"],
+    "typical_inputs": ["Data source", "Selected transformation unit"],
+    "typical_outputs": ["Transformed data artifact"]
+  },
+  {
+    "id": "f6g7h8i9-0123-45jk-lmno-pqrstuvwxyza",
+    "name": "Persist Transformation Results",
+    "description": "Write the output of a transformation to a durable location or sink using an abstracted storage interface, decoupling production from consumption.",
+    "category": "Execution",
+    "purpose": "Enables downstream stages, auditing, or reuse of intermediate artifacts without tight coupling to consumers.",
+    "keywords": ["write", "persist", "sink", "output"],
+    "examples_of_usage": ["Saving processed file", "Logging results", "Publishing to message queue"],
+    "typical_inputs": ["Transformed data", "Target sink specification"],
+    "typical_outputs": ["Confirmation of successful persistence", "Reference to stored artifact"]
+  },
+  {
+    "id": "g7h8i9j0-1234-56kl-mnop-qrstuvwxyzab",
+    "name": "Ingest Heterogeneous Sources",
+    "description": "Load and unify data or artifacts from multiple formats, locations, or protocols into a canonical internal representation suitable for subsequent processing.",
+    "category": "Init",
+    "purpose": "Removes source-specific friction and creates a clean starting point for all downstream transformations.",
+    "keywords": ["ingest", "load", "read", "unify"],
+    "examples_of_usage": ["Reading multiple file types", "Aggregating API responses", "Normalizing sensor streams"],
+    "typical_inputs": ["List of source locations/formats"],
+    "typical_outputs": ["Unified in-memory representation"]
+  }
+]

@@ -1,0 +1,89 @@
+// linguistic_transform_demo.kl
+// Version: KickLang 1.0
+// Description: Single-file demo with Linguistic Transform definitions
+
+import linguistic.core { apply, compose }
+import io { read, write }
+
+// Main execution block
+main {
+    corpus = read("input.txt")
+    
+    // Apply the text normalization transform
+    normalized = apply(corpus, transform::normalize_text)
+    write(normalized, "normalized_output.json")
+    
+    // Apply entity extraction transform
+    entities = apply(corpus, transform::extract_entities)
+    write(entities, "entities_output.json")
+}
+
+// Linguistic Transform: Text Normalization Pipeline
+// Tokenizes → Lowercases → Lemmatizes → Removes stopwords
+transform normalize_text {
+    input: string
+    output: list<string>
+    
+    pattern => {
+        tokens = tokenize(input)
+        lowercased = map(tokens, t -> lower(t))
+        lemmas = lemmatize(lowercased)
+        filtered = filter(lemmas, t -> not is_stopword(t))
+        return filtered
+    }
+}
+
+// Linguistic Transform: Named Entity Recognition
+// Extracts PERSON and ORGANIZATION entities
+transform extract_entities {
+    input: string
+    output: list<entity>
+    
+    pattern => {
+        sentences = sentencize(input)
+        entities = []
+        for sent in sentences {
+            tokens = tokenize(sent)
+            tagged = ner(tokens)
+            entities.extend(
+                filter(tagged, e -> e.type in ["PERSON", "ORGANIZATION"])
+            )
+        }
+        return entities
+    }
+}
+
+// Linguistic Transform: Sentiment-Aware Lemmatization
+// Only lemmatizes tokens within sentiment-bearing phrases
+transform sentiment_lemmatizer {
+    input: string
+    output: list<lemma>
+    
+    pattern => {
+        phrases = extract_sentiment_phrases(input)
+        lemmas = []
+        for phrase in phrases {
+            tokens = tokenize(phrase)
+            lemmas.extend(lemmatize(tokens))
+        }
+        return unique(lemmas)
+    }
+}
+
+// Compose transforms: Build a processing pipeline
+transform analysis_pipeline {
+    input: string
+    output: dict
+    
+    pattern => {
+        norm_text = apply(input, normalize_text)
+        ents = apply(input, extract_entities)
+        sentiment_lemmas = apply(input, sentiment_lemmatizer)
+        
+        return {
+            "normalized": norm_text,
+            "entities": ents,
+            "sentiment_lemmas": sentiment_lemmas
+        }
+    }
+}
